@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Creative Crafts SL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-body">
+  <!-- Login Screen -->
+  <section class="admin-login-wrap" id="admin-login-view">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <span class="logo-icon" style="margin:0 auto;"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <h1>Creative Crafts SL</h1>
+        <p>Admin Portal • Sign in with Firebase Auth</p>
+      </div>
+
+      <div id="login-error" class="login-error" role="alert"></div>
+
+      <form id="admin-login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="admin-email">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="admin-email" required placeholder="admin@creativecraftssl.com" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="admin-password" required placeholder="Enter password" autocomplete="current-password" />
+            <button type="button" class="toggle-pass-btn" aria-label="Show or hide password" onclick="togglePasswordVisibility()">
+              <i class="fa-solid fa-eye" id="toggle-pass-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+          Login to Dashboard
+        </button>
+
+        <div class="forgot-pass-row">
+          <button type="button" id="reset-pass-btn" class="reset-link-btn" onclick="handlePasswordReset()">
+            <i class="fa-solid fa-key"></i> Forgot Password? Send Reset Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <main class="admin-dashboard" id="admin-dashboard-view">
+    <div class="container">
+      <div class="admin-topbar">
+        <div>
+          <h1 style="font-family:'Playfair Display',serif;color:var(--brown);">Creative Crafts SL — Admin</h1>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Signed in as <strong id="admin-user-email"></strong></p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="index.html" class="btn btn-outline"><i class="fa-solid fa-store"></i> View Store</a>
+          <button type="button" class="btn btn-primary" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="pill active" onclick="switchAdminTab('products', this)">
+          <i class="fa-solid fa-gifts"></i> Manage Greeting Cards
+        </button>
+        <button type="button" class="pill" onclick="switchAdminTab('settings', this)">
+          <i class="fa-brands fa-whatsapp"></i> Shop &amp; WhatsApp Settings
+        </button>
+      </div>
+
+      <!-- Manage Products Tab -->
+      <section class="admin-panel active" id="tab-products">
+        <h2 style="font-family:'Playfair Display',serif;color:var(--brown);margin-bottom:14px;" id="product-form-title">Add New Greeting Card</h2>
+        <div id="product-status" class="login-error" role="status"></div>
+
+        <form id="product-form" onsubmit="saveProduct(event)">
+          <input type="hidden" id="prod-id" />
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="prod-name">Card Title</label>
+              <input type="text" id="prod-name" required placeholder="e.g., Blush Floral Pop-Up Card" />
+            </div>
+            <div class="form-group">
+              <label for="prod-category">Category</label>
+              <select id="prod-category" required>
+                <option value="Birthday Cards">Birthday Cards</option>
+                <option value="Wedding & Anniversary">Wedding &amp; Anniversary</option>
+                <option value="Pop-Up Cards">Pop-Up Cards</option>
+                <option value="Gift Tags & Envelopes">Gift Tags &amp; Envelopes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Price (LKR)</label>
+              <input type="number" id="prod-price" min="0" step="1" required placeholder="1250" />
+            </div>
+
+            <!-- Local Image Upload (ImgBB) -->
+            <div class="form-group">
+              <label for="prod-image-file">Upload Photo from Phone / PC</label>
+              <input type="file" id="prod-image-file" accept="image/*" onchange="handleLocalImageUpload(event)" />
+              <small id="upload-status" style="display:block;margin-top:4px;color:var(--text-muted);font-size:0.8rem;">
+                Auto-uploads to ImgBB and fills the Image URL below.
+              </small>
+            </div>
+
+            <div class="form-group full-span">
+              <label for="prod-image">Image URL (Auto-filled on upload, or paste https:// / Google Drive link)</label>
+              <input type="url" id="prod-image" required placeholder="https://..." oninput="updateImagePreview(this.value)" />
+              <div id="image-preview-wrap" style="display:none;margin-top:10px;">
+                <img id="image-preview" src="" alt="Card preview" style="width:120px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--border);" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-size">Card Size</label>
+              <input type="text" id="prod-size" placeholder="e.g., A5 (5.8 x 8.3 in)" />
+            </div>
+            <div class="form-group">
+              <label for="prod-paper">Paper / Finish</label>
+              <input type="text" id="prod-paper" placeholder="e.g., 300gsm Textured Pink Cardstock" />
+            </div>
+            <div class="form-group">
+              <label for="prod-occasion">Occasion</label>
+              <input type="text" id="prod-occasion" placeholder="e.g., Birthday, Wedding, Thank You" />
+            </div>
+            <div class="form-group full-span">
+              <label for="prod-desc">Description</label>
+              <textarea id="prod-desc" rows="3" placeholder="Short description of the handmade details..."></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button type="submit" class="btn btn-primary" id="save-prod-btn">
+              <i class="fa-solid fa-floppy-disk"></i> Save Card
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetProductForm()">Clear</button>
+          </div>
+        </form>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Size / Occasion</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Shop & WhatsApp Settings Tab -->
+      <section class="admin-panel" id="tab-settings">
+        <h2 style="font-family:'Playfair Display',serif;color:var(--brown);margin-bottom:14px;">Shop &amp; WhatsApp Settings</h2>
+        <div id="settings-status" class="login-error" role="status"></div>
+
+        <form id="settings-form" onsubmit="saveSettings(event)">
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="set-store-name">Store Name</label>
+              <input type="text" id="set-store-name" required value="Creative Crafts SL" />
+            </div>
+            <div class="form-group">
+              <label for="set-whatsapp">WhatsApp Number (no +)</label>
+              <input type="text" id="set-whatsapp" required value="94714139082" />
+            </div>
+            <div class="form-group">
+              <label for="set-currency">Currency Code</label>
+              <input type="text" id="set-currency" required value="LKR" />
+            </div>
+            <div class="form-group">
+              <label for="set-fb">Facebook URL</label>
+              <input type="url" id="set-fb" placeholder="https://facebook.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="set-ig">Instagram URL</label>
+              <input type="url" id="set-ig" placeholder="https://instagram.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="set-tt">TikTok URL</label>
+              <input type="url" id="set-tt" placeholder="https://tiktok.com/@..." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:8px;">
+            <i class="fa-solid fa-floppy-disk"></i> Save Settings
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Crafts SL | Handmade Greeting Cards &amp; Paper Crafts</title>
+  <meta name="description" content="Creative Crafts SL in Battaramulla, Sri Lanka — handcrafted greeting cards, pop-up cards, gift tags, and custom paper crafts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">Creative Crafts <span>SL</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#showcase">Collections</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="admin.html" class="admin-badge" title="Admin Dashboard">
+          <i class="fa-solid fa-lock"></i> Admin
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-btn" id="cart-open-btn" aria-label="Open shopping cart" onclick="toggleCart(true)">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fa-solid fa-star"></i> 5.0 Rated (102 Reviews) • Battaramulla
+          </div>
+          <h1 class="hero-title">
+            Handcrafted <span class="gradient-text">Greeting Cards</span> Made With Heart
+          </h1>
+          <p class="hero-subtitle">
+            Discover bespoke handmade greeting cards, floral pop-up creations, quilling art, and personalized paper gifts crafted in Battaramulla, Sri Lanka.
+          </p>
+          <div class="hero-ctas">
+            <a href="#shop" class="btn btn-primary">
+              <i class="fa-solid fa-bag-shopping"></i> Browse Cards
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-brands fa-whatsapp"></i> Custom Order
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="fa-solid fa-store"></i> In-store pick-up</span>
+            <span><i class="fa-solid fa-truck-fast"></i> Island-wide Delivery</span>
+            <span><i class="fa-solid fa-clock"></i> Open 24 hours</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-card">
+            <div class="floating-card-content">
+              <img
+                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80"
+                alt="Handmade Greeting Cards Showcase"
+                class="hero-card-img"
+              />
+              <div class="floating-card-info">
+                <span class="chip">Featured Craft</span>
+                <h3>Custom Floral Pop-Up Cards</h3>
+                <p>Personalize names, colors &amp; heartfelt notes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="shop-section" id="shop">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Handmade Storefront</span>
+          <h2>Explore Our <span class="gradient-text">Craft Catalog</span></h2>
+          <p>Filter by occasion or craft style, add to cart, and checkout instantly via WhatsApp.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search birthday cards, wedding, quilling..."
+              aria-label="Search products"
+              oninput="handleSearch(this.value)"
+            />
+          </div>
+          <div class="category-pills" id="category-pills" role="tablist" aria-label="Product categories">
+            <button type="button" class="pill active" data-category="all" onclick="filterByCategory('all', this)">All</button>
+            <button type="button" class="pill" data-category="Birthday Cards" onclick="filterByCategory('Birthday Cards', this)">Birthday Cards</button>
+            <button type="button" class="pill" data-category="Wedding & Anniversary" onclick="filterByCategory('Wedding & Anniversary', this)">Wedding &amp; Anniversary</button>
+            <button type="button" class="pill" data-category="Pop-Up Cards" onclick="filterByCategory('Pop-Up Cards', this)">Pop-Up Cards</button>
+            <button type="button" class="pill" data-category="Gift Tags & Envelopes" onclick="filterByCategory('Gift Tags & Envelopes', this)">Gift Tags &amp; Envelopes</button>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid">
+          <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-spin"></i> Loading handcrafted creations...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Showcase & Gallery -->
+    <section class="showcase-section" id="showcase">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Curated Collections</span>
+          <h2>Craft <span class="gradient-text">Showcase</span></h2>
+          <p>Tap any collection below to jump straight to matching handmade greeting cards.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card" role="button" tabindex="0" data-showcase="birthday" onclick="selectShowcase('birthday')" onkeydown="handleShowcaseKeydown(event, 'birthday')">
+            <div class="showcase-img-wrap">
+              <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80" alt="Birthday Cards Collection" />
+            </div>
+            <div class="showcase-body">
+              <span class="showcase-tag">Joyful</span>
+              <h3>Birthday Cards</h3>
+              <p>Bright pinks, sunny yellows &amp; layered confetti designs.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card" role="button" tabindex="0" data-showcase="wedding" onclick="selectShowcase('wedding')" onkeydown="handleShowcaseKeydown(event, 'wedding')">
+            <div class="showcase-img-wrap">
+              <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80" alt="Wedding & Anniversary Cards" />
+            </div>
+            <div class="showcase-body">
+              <span class="showcase-tag">Romantic</span>
+              <h3>Wedding &amp; Anniversary</h3>
+              <p>Keepsake floral lace, kraft paper &amp; custom names.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card" role="button" tabindex="0" data-showcase="popup" onclick="selectShowcase('popup')" onkeydown="handleShowcaseKeydown(event, 'popup')">
+            <div class="showcase-img-wrap">
+              <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=700&q=80" alt="3D Pop-Up Cards" />
+            </div>
+            <div class="showcase-body">
+              <span class="showcase-tag">3D Art</span>
+              <h3>Pop-Up Cards</h3>
+              <p>Hand-cut 3D bouquets and surprise fold-out scenes.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card" role="button" tabindex="0" data-showcase="gifttags" onclick="selectShowcase('gifttags')" onkeydown="handleShowcaseKeydown(event, 'gifttags')">
+            <div class="showcase-img-wrap">
+              <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=700&q=80" alt="Gift Tags & Envelopes" />
+            </div>
+            <div class="showcase-body">
+              <span class="showcase-tag">Finishing Touch</span>
+              <h3>Gift Tags &amp; Envelopes</h3>
+              <p>Coordinated wax-sealed envelopes &amp; kraft gift tags.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <span class="section-tag">About Us</span>
+          <h2>Crafted With Care in <span class="gradient-text">Battaramulla</span></h2>
+          <p>
+            At <strong>Creative Crafts SL</strong>, every greeting card is cut, layered, and finished by hand using premium textured cardstock, kraft brown paper, ribbons, and botanical accents. Whether it is a birthday, wedding, anniversary, or a spontaneous thank-you note, we help you send something unforgettable.
+          </p>
+          <div class="about-stats">
+            <div class="stat-box">
+              <strong>5.0 ★</strong>
+              <span>102 Google Reviews</span>
+            </div>
+            <div class="stat-box">
+              <strong>24/7</strong>
+              <span>Open Hours</span>
+            </div>
+            <div class="stat-box">
+              <strong>100%</strong>
+              <span>Handmade in SL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Get In Touch</span>
+          <h2>Visit or Message <span class="gradient-text">Creative Crafts SL</span></h2>
+          <ul class="contact-list">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>689/1 Major Larry Wijeratne Mw, D.P. Wijesinghe Mw, Battaramulla 10120</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-map-pin"></i>
+              <span>Plus Code: VWRM+Q3 Battaramulla</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+94714139082">071 413 9082</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-globe"></i>
+              <a href="https://creativecraftssl.carrd.co" target="_blank" rel="noopener noreferrer">creativecraftssl.carrd.co</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Open 24 hours • In-store pick-up &amp; Delivery</span>
+            </li>
+          </ul>
+          <div class="social-links" id="social-links">
+            <a href="https://wa.me/94714139082" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" id="social-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" id="social-ig" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" id="social-tt" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" onsubmit="handleContactSubmit(event)">
+          <h3>Request a Custom Card</h3>
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" required placeholder="e.g., Nimali Perera" />
+          </div>
+          <div class="form-group">
+            <label for="contact-occasion">Occasion / Card Style</label>
+            <input type="text" id="contact-occasion" required placeholder="e.g., Birthday Pop-Up Card (Pink & Gold)" />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Custom Message &amp; Details</label>
+            <textarea id="contact-message" rows="4" required placeholder="Name on card, preferred colors, delivery date..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-brands fa-whatsapp"></i> Send Request on WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Creative Crafts SL. All rights reserved.</p>
+      <p>Handcrafted Greeting Cards • Battaramulla, Sri Lanka</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/94714139082?text=Hello%20Creative%20Crafts%20SL%2C%20I%20would%20like%20to%20inquire%20about%20handmade%20greeting%20cards."
+    id="floating-whatsapp"
+    class="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Sliding Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Your Cart</h3>
+      <button type="button" class="icon-close" aria-label="Close cart" onclick="toggleCart(false)">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cart-total">LKR 0</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" onclick="checkoutWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Details Modal -->
+  <div class="modal-overlay" id="product-modal-overlay" onclick="closeProductModal(event)">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" aria-label="Close product details" onclick="closeProductModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-grid" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
