@@ -1339,3 +1339,20 @@ a {
     grid-template-columns: 1fr;
   }
 }
+.logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(236, 72, 153, 0.22);
+}
+
+.admin-logo-img {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin: 0 auto 10px;
+  display: block;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.22);
+}
