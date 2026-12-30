@@ -37,6 +37,49 @@ const db = getFirestore(app);
 
 let adminProducts = [];
 
+const SAMPLE_CARDS = [
+  {
+    name: "Blush Floral Pop-Up Birthday Card",
+    category: "Pop-Up Cards",
+    price: 1250,
+    cardSize: "A5 (5.8 x 8.3 in)",
+    paperType: "300gsm Textured Pink Cardstock",
+    occasion: "Birthday",
+    description: "Hand-assembled 3D bouquet pop-up card with custom name banner and matching envelope.",
+    imageUrl: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    name: "Sunny Confetti Handmade Birthday Card",
+    category: "Birthday Cards",
+    price: 750,
+    cardSize: "5 x 7 in",
+    paperType: "Yellow & Orange Layered Card",
+    occasion: "Birthday",
+    description: "Cheerful layered birthday greeting card accented with hand-cut paper stars and satin ribbon.",
+    imageUrl: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    name: "Rustic Kraft Wedding Keepsake Card",
+    category: "Wedding & Anniversary",
+    price: 950,
+    cardSize: "A5",
+    paperType: "Eco Brown Kraft & Cream Lace",
+    occasion: "Wedding",
+    description: "Elegant handmade wedding card tied with twine and custom couple initials.",
+    imageUrl: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    name: "Handmade Kraft Gift Tag Set (Pack of 10)",
+    category: "Gift Tags & Envelopes",
+    price: 600,
+    cardSize: "2 x 3.5 in",
+    paperType: "250gsm Brown Kraft",
+    occasion: "All Occasions",
+    description: "Set of 10 hand-stamped gift tags with natural jute string for birthdays and celebrations.",
+    imageUrl: "https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=700&q=80"
+  }
+];
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -75,6 +118,32 @@ function clearBanner(elId) {
   el.textContent = "";
   el.classList.remove("show-error", "show-success");
 }
+
+window.seedSampleProducts = async function () {
+  clearBanner("product-status");
+  if (!confirm("Add 4 sample greeting cards to Firestore?")) return;
+
+  const btn = document.getElementById("seed-samples-btn");
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding samples...`;
+  }
+
+  try {
+    for (const card of SAMPLE_CARDS) {
+      await addDoc(collection(db, "products"), card);
+    }
+    showBanner("product-status", "4 sample greeting cards added to Firestore!", true);
+    await loadAdminProducts();
+  } catch (err) {
+    showBanner("product-status", `Failed to add samples: ${err.message}`, false);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-wand-sparkles"></i> Load 4 Sample Cards`;
+    }
+  }
+};
 
 window.updateImagePreview = function (url) {
   const wrap = document.getElementById("image-preview-wrap");
@@ -143,7 +212,7 @@ async function loadAdminProducts() {
     adminProducts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     if (!tbody) return;
     if (adminProducts.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No cards yet. Add your first handmade greeting card above!</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No cards yet. Add your first handmade greeting card above or click "Load 4 Sample Cards"!</td></tr>`;
       return;
     }
     tbody.innerHTML = adminProducts

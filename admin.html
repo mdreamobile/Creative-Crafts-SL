@@ -80,7 +80,12 @@
 
       <!-- Manage Products Tab -->
       <section class="admin-panel active" id="tab-products">
-        <h2 style="font-family:'Playfair Display',serif;color:var(--brown);margin-bottom:14px;" id="product-form-title">Add New Greeting Card</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2 style="font-family:'Playfair Display',serif;color:var(--brown);margin:0;" id="product-form-title">Add New Greeting Card</h2>
+          <button type="button" class="btn btn-outline" id="seed-samples-btn" onclick="seedSampleProducts()">
+            <i class="fa-solid fa-wand-sparkles"></i> Load 4 Sample Cards
+          </button>
+        </div>
         <div id="product-status" class="login-error" role="status"></div>
 
         <form id="product-form" onsubmit="saveProduct(event)">
